@@ -1,0 +1,16 @@
+services:
+  dbt:
+    build: .
+    container_name: dbt-databricks-dev
+    working_dir: /usr/app
+    volumes:
+      - .:/usr/app
+      - ./profiles:/root/.dbt
+      - vscode-extensions:/root/.vscode-server/extensions
+      - vscode-data:/root/.vscode-server/data
+    stdin_open: true
+    tty: true
+
+volumes:
+  vscode-extensions:
+  vscode-data:
